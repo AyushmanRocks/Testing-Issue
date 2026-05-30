@@ -1,0 +1,173 @@
+<mvc:View
+	controllerName="com.sap.rootcause.controller.RootCauseAnalytics"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core">
+
+	<Page
+		id="rootCauseAnalyticsPage"
+		title="Root Cause Analytics"
+		showNavButton="true"
+		navButtonPress=".onNavBack"
+		class="rcaDashboardPage">
+
+		<subHeader>
+			<Toolbar class="rcaPageSubHeader">
+				<Text
+					text="Analyze common root causes of SAP system incidents and identify trends."
+					class="rcaPageDescription" />
+			</Toolbar>
+		</subHeader>
+
+		<content>
+			<VBox width="100%" class="rcaPageContent">
+
+				<!-- ── Trend Summary Strip ────────────────────────── -->
+				<FlexBox wrap="Wrap" alignItems="Center" class="rcaKpiRow">
+
+					<GenericTile
+						header="Top Root Cause"
+						subheader="This week"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent footer="Config Drift">
+								<content>
+									<NumericContent value="38" icon="sap-icon://wrench" valueColor="Critical" scale="%" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="Recurring Incidents"
+						subheader="Same root cause"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="11" icon="sap-icon://synchronize" valueColor="Warning" scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="Avg Resolution"
+						subheader="Last 30 days"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent footer="hours">
+								<content>
+									<NumericContent value="4.2" icon="sap-icon://time-entry-request" valueColor="Neutral" scale="h" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="Pattern Matches"
+						subheader="AI-detected patterns"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="6" icon="sap-icon://search-analysis" valueColor="Good" scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+				</FlexBox>
+
+				<!-- ── Root Cause Breakdown Placeholder ──────────── -->
+				<Panel
+					id="rcBreakdownPanel"
+					headerText="Root Cause Breakdown"
+					expandable="false"
+					class="rcaPanel">
+					<VBox class="rcaPlaceholderContent">
+						<core:Icon
+							src="sap-icon://pie-chart"
+							size="3rem"
+							class="rcaPlaceholderIcon" />
+						<Title
+							text="Root Cause Distribution"
+							level="H4"
+							class="rcaPlaceholderTitle" />
+						<Text
+							text="A breakdown chart showing the distribution of root causes (e.g. configuration drift, network issues, resource exhaustion, software bugs) will appear here once analytics data is connected."
+							class="rcaPlaceholderText" />
+						<Button
+							text="Run Analysis"
+							icon="sap-icon://play"
+							type="Emphasized"
+							class="sapUiSmallMarginTop"
+							press=".onRunAnalysis" />
+					</VBox>
+				</Panel>
+
+				<!-- ── Trend Over Time Placeholder ───────────────── -->
+				<Panel
+					id="trendPanel"
+					headerText="Incident Trend Over Time"
+					expandable="false"
+					class="rcaPanel">
+					<VBox class="rcaPlaceholderContent">
+						<core:Icon
+							src="sap-icon://line-chart"
+							size="3rem"
+							class="rcaPlaceholderIcon" />
+						<Title
+							text="Trend Analysis"
+							level="H4"
+							class="rcaPlaceholderTitle" />
+						<Text
+							text="An incident volume trend chart (daily/weekly/monthly) with drill-down by system and category will be rendered here."
+							class="rcaPlaceholderText" />
+					</VBox>
+				</Panel>
+
+				<!-- ── Top Affected Systems Placeholder ──────────── -->
+				<Panel
+					id="affectedSystemsPanel"
+					headerText="Top Affected Systems"
+					expandable="false"
+					class="rcaPanel rcaIncidentsPanel">
+					<VBox class="rcaPlaceholderContent">
+						<core:Icon
+							src="sap-icon://database"
+							size="3rem"
+							class="rcaPlaceholderIcon" />
+						<Title
+							text="System Impact Overview"
+							level="H4"
+							class="rcaPlaceholderTitle" />
+						<Text
+							text="A ranked list of SAP systems ordered by incident frequency and business impact will be displayed here."
+							class="rcaPlaceholderText" />
+					</VBox>
+				</Panel>
+
+			</VBox>
+		</content>
+
+	</Page>
+
+</mvc:View>

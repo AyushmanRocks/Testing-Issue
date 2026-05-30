@@ -1,0 +1,186 @@
+<mvc:View
+	controllerName="com.sap.rootcause.controller.AiRecommendations"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core">
+
+	<Page
+		id="aiRecommendationsPage"
+		title="AI Recommendations"
+		showNavButton="true"
+		navButtonPress=".onNavBack"
+		class="rcaDashboardPage">
+
+		<subHeader>
+			<Toolbar class="rcaPageSubHeader">
+				<Text
+					text="Enter incident information to receive AI-powered recommendations for possible fixes."
+					class="rcaPageDescription" />
+			</Toolbar>
+		</subHeader>
+
+		<content>
+			<VBox width="100%" class="rcaPageContent">
+
+				<!-- ── AI Status Strip ───────────────────────────── -->
+				<FlexBox wrap="Wrap" alignItems="Center" class="rcaKpiRow">
+
+					<GenericTile
+						header="Recommendations"
+						subheader="Generated this week"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="47" icon="sap-icon://lightbulb" valueColor="Good" scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="Accuracy Rate"
+						subheader="Accepted by engineers"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="84" icon="sap-icon://accept" valueColor="Good" scale="%" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="Avg Analysis Time"
+						subheader="Per incident"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="12" icon="sap-icon://time-entry-request" valueColor="Neutral" scale="s" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="Pending Review"
+						subheader="Awaiting feedback"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="5" icon="sap-icon://pending" valueColor="Warning" scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+				</FlexBox>
+
+				<!-- ── AI Analysis Input Placeholder ─────────────── -->
+				<Panel
+					id="aiInputPanel"
+					headerText="Analyze an Incident"
+					expandable="false"
+					class="rcaPanel">
+					<VBox class="rcaPlaceholderContent">
+						<core:Icon
+							src="sap-icon://ai"
+							size="3rem"
+							class="rcaPlaceholderIcon rcaIconAi" />
+						<Title
+							text="AI-Powered Incident Analysis"
+							level="H4"
+							class="rcaPlaceholderTitle" />
+						<Text
+							text="Paste or enter an incident description, error log, or system alert below. The AI engine will analyze the content and return ranked root cause hypotheses along with step-by-step resolution recommendations."
+							class="rcaPlaceholderText" />
+						<TextArea
+							id="incidentInput"
+							placeholder="Paste incident description or error log here…"
+							rows="5"
+							width="100%"
+							class="sapUiSmallMarginTop rcaTextArea" />
+						<HBox class="sapUiSmallMarginTop" justifyContent="End">
+							<Button
+								text="Clear"
+								icon="sap-icon://delete"
+								type="Transparent"
+								class="sapUiSmallMarginEnd"
+								press=".onClearInput" />
+							<Button
+								text="Get AI Recommendations"
+								icon="sap-icon://ai"
+								type="Emphasized"
+								press=".onGetRecommendations" />
+						</HBox>
+					</VBox>
+				</Panel>
+
+				<!-- ── AI Recommendations Output Placeholder ─────── -->
+				<Panel
+					id="aiOutputPanel"
+					headerText="Recommendations"
+					expandable="false"
+					class="rcaPanel">
+					<VBox class="rcaPlaceholderContent">
+						<core:Icon
+							src="sap-icon://machine-learning"
+							size="3rem"
+							class="rcaPlaceholderIcon" />
+						<Title
+							text="Waiting for Analysis"
+							level="H4"
+							class="rcaPlaceholderTitle" />
+						<Text
+							text="AI-generated root cause hypotheses and resolution steps will appear here after you submit an incident for analysis. Results include confidence scores and links to SAP knowledge base articles."
+							class="rcaPlaceholderText" />
+					</VBox>
+				</Panel>
+
+				<!-- ── Recent AI Analyses Placeholder ────────────── -->
+				<Panel
+					id="recentAnalysesPanel"
+					headerText="Recent Analyses"
+					expandable="false"
+					class="rcaPanel rcaIncidentsPanel">
+					<VBox class="rcaPlaceholderContent">
+						<core:Icon
+							src="sap-icon://history"
+							size="3rem"
+							class="rcaPlaceholderIcon" />
+						<Title
+							text="Analysis History"
+							level="H4"
+							class="rcaPlaceholderTitle" />
+						<Text
+							text="A list of previously analyzed incidents and their AI recommendations will be shown here for reference and audit purposes."
+							class="rcaPlaceholderText" />
+					</VBox>
+				</Panel>
+
+			</VBox>
+		</content>
+
+	</Page>
+
+</mvc:View>

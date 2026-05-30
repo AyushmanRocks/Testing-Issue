@@ -1,0 +1,222 @@
+<mvc:View
+	controllerName="com.sap.rootcause.controller.IncidentOverview"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	core:require="{
+		formatter: 'com/sap/rootcause/model/formatter'
+	}">
+
+	<Page
+		id="incidentOverviewPage"
+		title="Incident Overview"
+		showNavButton="true"
+		navButtonPress=".onNavBack"
+		class="rcaDashboardPage">
+
+		<subHeader>
+			<Toolbar class="rcaPageSubHeader">
+				<Text
+					text="View and monitor SAP system incidents across different systems."
+					class="rcaPageDescription" />
+			</Toolbar>
+		</subHeader>
+
+		<content>
+			<VBox width="100%" class="rcaPageContent">
+
+				<!-- ── KPI Summary Strip ──────────────────────────── -->
+				<FlexBox wrap="Wrap" alignItems="Center" class="rcaKpiRow">
+
+					<GenericTile
+						header="Total Open"
+						subheader="Across all systems"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="24" icon="sap-icon://alert" valueColor="Critical" scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="In Progress"
+						subheader="Being investigated"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="9" icon="sap-icon://process" valueColor="Warning" scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="Escalated"
+						subheader="Requiring urgent action"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="3" icon="sap-icon://notification-2" valueColor="Critical" scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="SLA Breached"
+						subheader="Past resolution deadline"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent value="2" icon="sap-icon://time-overtime" valueColor="Critical" scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+				</FlexBox>
+
+				<!-- ── Filter Bar + Incident Table ───────────────── -->
+				<Panel
+					id="incidentTablePanel"
+					headerText="Active Incidents"
+					expandable="false"
+					class="rcaPanel rcaIncidentsPanel">
+
+					<!-- Filter Toolbar -->
+					<Toolbar id="filterToolbar" class="rcaFilterToolbar">
+						<Label text="Priority:" class="sapUiSmallMarginEnd" />
+						<Select
+							id="priorityFilter"
+							width="10rem"
+							change=".onFilterChange"
+							class="sapUiSmallMarginEnd">
+							<items>
+								<core:Item key="" text="All Priorities" />
+								<core:Item key="Critical" text="Critical" />
+								<core:Item key="High" text="High" />
+								<core:Item key="Medium" text="Medium" />
+								<core:Item key="Low" text="Low" />
+							</items>
+						</Select>
+						<Label text="System:" class="sapUiSmallMarginEnd" />
+						<Select
+							id="systemFilter"
+							width="12rem"
+							change=".onFilterChange"
+							class="sapUiSmallMarginEnd">
+							<items>
+								<core:Item key="" text="All Systems" />
+								<core:Item key="S4HANA" text="S/4HANA" />
+								<core:Item key="BTP" text="BTP" />
+								<core:Item key="Ariba" text="Ariba" />
+								<core:Item key="SuccessFactors" text="SuccessFactors" />
+							</items>
+						</Select>
+						<ToolbarSpacer />
+						<Button
+							text="Reset Filters"
+							icon="sap-icon://clear-filter"
+							type="Transparent"
+							press=".onResetFilters" />
+					</Toolbar>
+
+					<!-- Incidents Table -->
+					<Table
+						id="incidentsTable"
+						items="{incidents>/items}"
+						fixedLayout="true"
+						alternateRowColors="true"
+						noDataText="No incidents match the selected filters."
+						class="rcaIncidentsTable">
+
+						<columns>
+							<Column width="15%">
+								<Text text="Incident ID" />
+							</Column>
+							<Column width="18%">
+								<Text text="System" />
+							</Column>
+							<Column width="20%">
+								<Text text="Priority" />
+							</Column>
+							<Column width="25%">
+								<Text text="Status" />
+							</Column>
+							<Column width="22%">
+								<Text text="Created Date" />
+							</Column>
+						</columns>
+
+						<items>
+							<ColumnListItem type="Navigation">
+								<cells>
+
+									<!-- Incident ID -->
+									<ObjectIdentifier
+										title="{incidents>id}"
+										class="rcaIncidentId" />
+
+									<!-- System -->
+									<Text text="{incidents>system}" />
+
+									<!-- Priority — colour-coded via formatter -->
+									<ObjectStatus
+										text="{incidents>priority}"
+										state="{
+											path: 'incidents>priority',
+											formatter: 'formatter.priorityState'
+										}" />
+
+									<!-- Status — icon via formatter -->
+									<ObjectStatus
+										text="{incidents>status}"
+										icon="{
+											path: 'incidents>status',
+											formatter: 'formatter.statusIcon'
+										}"
+										state="{
+											path: 'incidents>status',
+											formatter: 'formatter.statusState'
+										}" />
+
+									<!-- Created Date -->
+									<Text text="{incidents>date}" />
+
+								</cells>
+							</ColumnListItem>
+						</items>
+
+					</Table>
+
+				</Panel>
+
+			</VBox>
+		</content>
+
+	</Page>
+
+</mvc:View>

@@ -1,0 +1,299 @@
+<mvc:View
+	controllerName="com.sap.rootcause.controller.Main"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core">
+
+	<Page id="mainPage" showHeader="false" enableScrolling="true" class="rcaDashboardPage">
+		<content>
+			<VBox width="100%" class="rcaDashboardContainer">
+
+				<!-- ═══════════════════════════════════════════════ -->
+				<!-- SECTION 1 — HEADER                             -->
+				<!-- ═══════════════════════════════════════════════ -->
+				<Toolbar id="rcaHeaderToolbar" class="rcaHeaderToolbar" height="auto">
+					<VBox class="rcaHeaderText">
+						<Title
+							id="rcaMainTitle"
+							text="Root Cause Analytics for SAP Incidents"
+							level="H2"
+							class="rcaHeaderTitle" />
+						<Text
+							id="rcaMainSubtitle"
+							text="Monitor SAP system incidents, analyze root causes, and get intelligent AI-powered recommendations."
+							class="rcaHeaderSubtitle" />
+					</VBox>
+					<ToolbarSpacer />
+					<Button
+						id="btnRefreshData"
+						text="Refresh Data"
+						icon="sap-icon://refresh"
+						type="Emphasized"
+						press=".onRefreshData"
+						class="sapUiSmallMarginEnd" />
+					<Button
+						id="btnViewAlerts"
+						text="View Alerts"
+						icon="sap-icon://bell"
+						type="Ghost"
+						press=".onViewAlerts" />
+				</Toolbar>
+
+				<!-- ═══════════════════════════════════════════════ -->
+				<!-- SECTION 2 — KPI DASHBOARD                      -->
+				<!-- ═══════════════════════════════════════════════ -->
+				<FlexBox id="kpiRow" wrap="Wrap" alignItems="Center" class="rcaKpiRow">
+
+					<GenericTile
+						id="kpiOpenIncidents"
+						header="Open Incidents"
+						subheader="Requiring attention"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent
+										value="24"
+										icon="sap-icon://alert"
+										valueColor="Critical"
+										scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						id="kpiCritical"
+						header="Critical Incidents"
+						subheader="High severity issues"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent
+										value="7"
+										icon="sap-icon://error"
+										valueColor="Critical"
+										scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						id="kpiSystemsAffected"
+						header="Systems Affected"
+						subheader="SAP landscape impact"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent
+										value="5"
+										icon="sap-icon://database"
+										valueColor="Neutral"
+										scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+					<GenericTile
+						id="kpiResolved"
+						header="Resolved Today"
+						subheader="Closed in last 24h"
+						frameType="TwoByOne"
+						class="rcaKpiTile">
+						<layoutData>
+							<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+						</layoutData>
+						<tileContent>
+							<TileContent>
+								<content>
+									<NumericContent
+										value="12"
+										icon="sap-icon://accept"
+										valueColor="Good"
+										scale="" />
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+
+				</FlexBox>
+
+				<!-- ═══════════════════════════════════════════════ -->
+				<!-- SECTION 3 — QUICK NAVIGATION                   -->
+				<!-- ═══════════════════════════════════════════════ -->
+				<Panel id="navPanel" headerText="Quick Navigation" class="rcaPanel">
+					<FlexBox id="navRow" wrap="Wrap" alignItems="Stretch" class="rcaNavRow">
+
+						<GenericTile
+							id="navIncidentOverview"
+							header="Incident Overview"
+							subheader="View and manage SAP incidents"
+							frameType="TwoByOne"
+							press=".onIncidentOverview"
+							class="rcaNavTile">
+							<layoutData>
+								<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+							</layoutData>
+							<tileContent>
+								<TileContent>
+									<content>
+										<ImageContent src="sap-icon://alert" />
+									</content>
+								</TileContent>
+							</tileContent>
+						</GenericTile>
+
+						<GenericTile
+							id="navRootCauseAnalytics"
+							header="Root Cause Analytics"
+							subheader="Analyze root causes and patterns"
+							frameType="TwoByOne"
+							press=".onRootCauseAnalytics"
+							class="rcaNavTile">
+							<layoutData>
+								<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+							</layoutData>
+							<tileContent>
+								<TileContent>
+									<content>
+										<ImageContent src="sap-icon://analytics" />
+									</content>
+								</TileContent>
+							</tileContent>
+						</GenericTile>
+
+						<GenericTile
+							id="navAiRecommendations"
+							header="AI Recommendations"
+							subheader="Get recommended solutions for incidents"
+							frameType="TwoByOne"
+							press=".onAiRecommendations"
+							class="rcaNavTile">
+							<layoutData>
+								<FlexItemData growFactor="1" shrinkFactor="1" baseSize="0" />
+							</layoutData>
+							<tileContent>
+								<TileContent>
+									<content>
+										<ImageContent src="sap-icon://machine-learning" />
+									</content>
+								</TileContent>
+							</tileContent>
+						</GenericTile>
+
+					</FlexBox>
+				</Panel>
+
+				<!-- ═══════════════════════════════════════════════ -->
+				<!-- SECTION 4 — RECENT INCIDENTS                   -->
+				<!-- ═══════════════════════════════════════════════ -->
+				<Panel id="incidentsPanel" headerText="Recent Incidents" class="rcaPanel rcaIncidentsPanel">
+					<Table
+						id="incidentsTable"
+						fixedLayout="true"
+						alternateRowColors="true"
+						class="rcaIncidentsTable">
+						<columns>
+							<Column width="15%"><Text text="Incident ID" /></Column>
+							<Column width="20%"><Text text="System" /></Column>
+							<Column width="20%"><Text text="Priority" /></Column>
+							<Column width="45%"><Text text="Status" /></Column>
+						</columns>
+						<items>
+							<ColumnListItem type="Navigation">
+								<cells>
+									<ObjectIdentifier title="INC1023" class="rcaIncidentId" />
+									<Text text="S/4HANA" />
+									<ObjectStatus
+										text="High"
+										state="Warning"
+										icon="sap-icon://status-in-process"
+										inverted="false" />
+									<ObjectStatus
+										text="Open"
+										state="Error"
+										icon="sap-icon://status-error" />
+								</cells>
+							</ColumnListItem>
+							<ColumnListItem type="Navigation">
+								<cells>
+									<ObjectIdentifier title="INC1022" class="rcaIncidentId" />
+									<Text text="BTP" />
+									<ObjectStatus
+										text="Medium"
+										state="None"
+										icon="sap-icon://status-in-process" />
+									<ObjectStatus
+										text="Investigating"
+										state="Warning"
+										icon="sap-icon://status-in-process" />
+								</cells>
+							</ColumnListItem>
+							<ColumnListItem type="Navigation">
+								<cells>
+									<ObjectIdentifier title="INC1021" class="rcaIncidentId" />
+									<Text text="Ariba" />
+									<ObjectStatus
+										text="Critical"
+										state="Error"
+										icon="sap-icon://status-critical" />
+									<ObjectStatus
+										text="Escalated"
+										state="Error"
+										icon="sap-icon://status-error" />
+								</cells>
+							</ColumnListItem>
+							<ColumnListItem type="Navigation">
+								<cells>
+									<ObjectIdentifier title="INC1020" class="rcaIncidentId" />
+									<Text text="SuccessFactors" />
+									<ObjectStatus
+										text="Low"
+										state="Success"
+										icon="sap-icon://status-inactive" />
+									<ObjectStatus
+										text="Resolved"
+										state="Success"
+										icon="sap-icon://status-completed" />
+								</cells>
+							</ColumnListItem>
+							<ColumnListItem type="Navigation">
+								<cells>
+									<ObjectIdentifier title="INC1019" class="rcaIncidentId" />
+									<Text text="S/4HANA" />
+									<ObjectStatus
+										text="Medium"
+										state="None"
+										icon="sap-icon://status-in-process" />
+									<ObjectStatus
+										text="Open"
+										state="Error"
+										icon="sap-icon://status-error" />
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</Panel>
+
+			</VBox>
+		</content>
+	</Page>
+
+</mvc:View>
